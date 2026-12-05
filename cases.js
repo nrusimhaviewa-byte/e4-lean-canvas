@@ -1,5 +1,5 @@
-// E4 Enterprise Innovation — Lean Canvas Registry
-// Append new E4 cases to this array to automatically render them in index.html.
+// E4 Enterprise Innovation — Lean Canvas & Deep-Dive Registry
+// Append new E4 cases to this array to automatically render their Lean Canvas + Deep-Dive Details in index.html.
 window.E4_CASES = [
   {
     id: "case-1-grcc",
@@ -68,6 +68,36 @@ window.E4_CASES = [
         "<strong>Downtime Avoidance:</strong> Tier-1 banking outages cost <strong>$100K–$300K+/hr</strong>; 40–60% MTTR reduction saves millions annually.",
         "<strong>Toil Recovery:</strong> Automating L1/L2 triage & PIR drafting reclaims 20–30% SRE capacity (dropping ticket cost from ~$75–$85).",
         "<strong>Tool Consolidation & Compliance:</strong> Retires overlapping alerting licenses; automates EU DORA Art. 19 incident reporting timelines."
+      ]
+    },
+    details: {
+      scenarioTitle: "Real-World Walkthrough: Tier-0 Real-Time Payments Latency Spike",
+      walkthrough: [
+        { step: "01 • Alert Compression", title: "140 Alerts → 1 Incident", desc: "Dynatrace, Splunk, and K8s fire 140 alerts across 9 microservices. GRCC correlates them via topology + timestamps into a single P1 incident in <10 seconds." },
+        { step: "02 • Root-Cause Ranking", title: "Topology + Deploy Diff", desc: "GraphRAG cross-checks NEXUS topology + recent CI/CD releases and flags a connection-pool config change deployed 18 minutes ago on the Ledger Auth API (92% confidence)." },
+        { step: "03 • Guided Remediation", title: "Human-in-the-Loop Runbook", desc: "War-room bot pages the exact on-call owner, surfaces the verified rollback runbook, and executes rollback upon MIM one-click approval." },
+        { step: "04 • Auto-PIR & Debt", title: "Audit-Ready Postmortem", desc: "Within 10 minutes of recovery, GRCC drafts the full incident timeline, DORA Art. 19 notice, and creates a tracked Jira reliability-debt ticket to add a canary gate." }
+      ],
+      architecture: [
+        { layer: "Telemetry & Event Ingestion", tech: "OpenTelemetry (OTLP), Kafka Event Bus, Dynatrace/Splunk/Prometheus Webhooks", strategy: "Keep & Normalize (Zero Rip-and-Replace)" },
+        { layer: "Ownership & Catalog Plane", tech: "Spotify Backstage IDP + ServiceNow CMDB / CSDM", strategy: "Shift-Left Mandatory Metadata" },
+        { layer: "AI Correlation & Copilot", tech: "GraphRAG + Private VPC LLM + Deterministic Topology Traversal", strategy: "Build Custom Governed Layer" },
+        { layer: "Response & Governance", tech: "MS Teams / Slack ChatOps, ServiceNow MIM, SLO & Error Budget Engine", strategy: "Bi-Directional Automation" }
+      ],
+      compliance: [
+        "<strong>EU DORA Article 19:</strong> Automated real-time incident timelines directly support strict initial (within hours), intermediate, and final major ICT incident reporting.",
+        "<strong>US OCC / Fed Operational Resilience:</strong> Continuous SLO, MTTR, and error-budget telemetry proves adherence to impact tolerances for critical operations.",
+        "<strong>SR 11-7 Model Risk Management:</strong> Strict citation-backed AI recommendations with mandatory human-in-the-loop sign-off for any production state change."
+      ],
+      roadmap: [
+        { phase: "Days 1–30", title: "Ingestion & Normalization", desc: "Connect top 3 monitoring tools + ServiceNow ITSM + Backstage ownership for 1 Tier-0 pilot domain (Payments)." },
+        { phase: "Days 31–60", title: "AI Correlation & ChatOps", desc: "Launch temporal/topological alert clustering and Teams war-room bot with runbook retrieval." },
+        { phase: "Days 61–90", title: "Auto-PIR & SLO Governance", desc: "Enable automated postmortem drafting, error-budget dashboards, and measure baseline vs. pilot MTTR reduction." }
+      ],
+      risks: [
+        { risk: "AI Hallucinations in P1 War Rooms", mitigation: "Enforce strict GraphRAG grounding with clickable log/trace citations and zero autonomous prod execution without human approval." },
+        { risk: "Poor RCA Without Clean Topology", mitigation: "Pair GRCC directly with NEXUS (E4-02) live dependency edges rather than relying on stale manual CMDBs." },
+        { risk: "Alert Fatigue During Migration", mitigation: "Run GRCC in shadow mode for 2 weeks to tune correlation precision before switching primary paging." }
       ]
     }
   },
@@ -138,6 +168,36 @@ window.E4_CASES = [
         "<strong>60% Impact Analysis Effort Savings:</strong> Reclaims thousands of DBA, architect & developer hours per quarter across upgrades/patching.",
         "<strong>30–50% Fewer Change Outages:</strong> Eliminates blind CAB approvals—single prevented Tier-1 outage pays back Year-1 build cost.",
         "<strong>Targeted QA & DORA Compliance:</strong> Cuts blind full-regression testing; replaces manual compliance spreadsheets with defensible live lineage."
+      ]
+    },
+    details: {
+      scenarioTitle: "Real-World Walkthrough: Planned Oracle Database (19c → 23ai) Upgrade",
+      walkthrough: [
+        { step: "01 • Static & Catalog Scan", title: "Schema & Code Lineage", desc: "Parses Oracle DBA_DEPENDENCIES, PL/SQL packages, views, triggers, DB links, and Git JDBC/ORM configs to map Schema → Stored Procedures → Microservices/APIs." },
+        { step: "02 • Batch & ETL Tracing", title: "Hidden Batch Consumers", desc: "Ingests Autosys/Control-M schedules and ETL pipelines (Informatica/Spark) to catch nightly settlement & regulatory reporting jobs hitting the cluster." },
+        { step: "03 • Runtime Verification", title: "Shadow Traffic & Weights", desc: "Cross-checks Oracle AWR/audit session logs, OpenTelemetry traces, and API Gateway metrics (30–90 days) to catch undocumented consumers and peak TPS windows." },
+        { step: "04 • Actionable Output", title: "Journeys, Owners & QA", desc: "Outputs impacted Business Journeys (e.g., Wire Settlement, Card Auth), responsible squads (Backstage/CMDB), and auto-recommended regression test suites." }
+      ],
+      architecture: [
+        { layer: "Static & Legacy Collectors", tech: "Git AST / PL-SQL Parsers, Terraform/IaC, Autosys/Control-M, Oracle Catalog", strategy: "Build Custom Banking Parsers" },
+        { layer: "Runtime & Traffic Signals", tech: "OpenTelemetry Traces, API Gateway Logs, Oracle AWR, Kafka Consumer Groups, eBPF", strategy: "Continuous Streaming Ingestion" },
+        { layer: "Knowledge Graph Core", tech: "Neo4j / AWS Neptune / TigerGraph + Canonical Asset ID (CSI) Resolution", strategy: "Core Enterprise IP (Confidence-Scored Edges)" },
+        { layer: "Change & Audit Gates", tech: "ServiceNow CAB Plugin, Git PR Impact Bot, GraphRAG Q&A, DORA Export API", strategy: "Shift-Left Embedded Workflows" }
+      ],
+      compliance: [
+        "<strong>EU DORA Article 8 (ICT Asset Mapping):</strong> Replaces static, regulator-penalized spreadsheet Registers of Information with a living, continuously reconciled asset & vendor graph.",
+        "<strong>EU DORA Article 9 (Change & Patch Control):</strong> Provides verifiable pre-change blast-radius evidence on Critical or Important Functions (CIFs) prior to CAB sign-off.",
+        "<strong>Third-Party & Concentration Risk:</strong> Traces external vendor APIs and cloud dependencies directly to customer-facing banking journeys."
+      ],
+      roadmap: [
+        { phase: "Days 1–30", title: "Scoped Domain Graph", desc: "Ingest Oracle DB catalog, Git repos, and OTel traces for 1 upcoming Oracle upgrade cluster + top 20 Tier-0 apps." },
+        { phase: "Days 31–60", title: "Blast-Radius & QA Mapper", desc: "Add Autosys batch lineage, Business Journey mapping, and automated regression-suite recommender." },
+        { phase: "Days 61–90", title: "CAB & PR Gate Pilot", desc: "Embed NEXUS Risk Score inside ServiceNow Change Requests; benchmark effort savings (target 60%) vs. manual CAB prep." }
+      ],
+      risks: [
+        { risk: "Boiling the Ocean (5,000+ Apps on Day 1)", mitigation: "Start with 1 high-risk Oracle/Payments domain and expand domain-by-domain with measurable ROI every 90 days." },
+        { risk: "Entity Resolution Mismatches", mitigation: "Anchor every node to a Canonical Asset ID (AppID/CSI) enforced via Backstage & CI/CD pipelines with confidence scoring." },
+        { risk: "Security Exposure of Master Blueprint", mitigation: "Deploy inside private VPC with Zero-Trust RBAC, query audit logging, and automated credential/PII scrubbing." }
       ]
     }
   }
