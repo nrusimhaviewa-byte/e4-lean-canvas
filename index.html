@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>E4 Lean Canvas — GRCC &amp; NEXUS Dependency Intelligence</title>
+  <title>E4 Lean Canvas Hub — Enterprise Innovation Cases</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -14,12 +14,6 @@
       --text: #0f172a;
       --text-muted: #475569;
       --text-soft: #64748b;
-      --grcc-accent: #1d4ed8;
-      --grcc-soft: #eff6ff;
-      --grcc-border: #bfdbfe;
-      --nexus-accent: #0f766e;
-      --nexus-soft: #f0fdfa;
-      --nexus-border: #99f6e4;
       --gold-accent: #b45309;
       --gold-soft: #fffbeb;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
@@ -35,12 +29,6 @@
       --text: #f1f5f9;
       --text-muted: #cbd5e1;
       --text-soft: #94a3b8;
-      --grcc-accent: #60a5fa;
-      --grcc-soft: #172554;
-      --grcc-border: #1e40af;
-      --nexus-accent: #2dd4bf;
-      --nexus-soft: #134e4a;
-      --nexus-border: #115e59;
       --gold-accent: #fbbf24;
       --gold-soft: #451a03;
       --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
@@ -54,10 +42,9 @@
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
     }
 
-    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -73,11 +60,7 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-badge {
       background: linear-gradient(135deg, #1d4ed8, #0f766e);
@@ -89,16 +72,8 @@
       border-radius: 8px;
     }
 
-    .brand-title h1 {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-title p {
-      font-size: 12px;
-      color: var(--text-soft);
-    }
+    .brand-title h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-title p { font-size: 12px; color: var(--text-soft); }
 
     .nav-tabs {
       display: flex;
@@ -114,30 +89,22 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 7px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .tab-btn:hover { color: var(--text); background: var(--surface); }
-
     .tab-btn.active {
       background: var(--surface);
       color: var(--text);
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
     }
 
-    .tab-btn[data-target="grcc"].active { color: var(--grcc-accent); }
-    .tab-btn[data-target="nexus"].active { color: var(--nexus-accent); }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .actions { display: flex; gap: 8px; align-items: center; }
 
     .btn {
       border: 1px solid var(--border);
@@ -153,7 +120,6 @@
       gap: 6px;
       transition: all 0.15s ease;
     }
-
     .btn:hover { border-color: var(--border-strong); background: var(--surface-subtle); }
 
     .container {
@@ -162,13 +128,13 @@
       padding: 0 20px;
     }
 
-    .view-section { display: none; }
-    .view-section.active { display: block; }
+    .case-section { display: none; margin-bottom: 36px; }
+    .case-section.active { display: block; }
 
-    /* Canvas Header Banner */
     .canvas-header {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 5px solid var(--case-accent);
       border-radius: var(--radius);
       padding: 20px 24px;
       margin-bottom: 16px;
@@ -180,19 +146,14 @@
       gap: 16px;
     }
 
-    .canvas-header.grcc { border-left: 5px solid var(--grcc-accent); }
-    .canvas-header.nexus { border-left: 5px solid var(--nexus-accent); }
-
     .canvas-header-left .eyebrow {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
+      color: var(--case-accent);
       margin-bottom: 4px;
     }
-
-    .canvas-header.grcc .eyebrow { color: var(--grcc-accent); }
-    .canvas-header.nexus .eyebrow { color: var(--nexus-accent); }
 
     .canvas-header-left h2 {
       font-size: 22px;
@@ -204,14 +165,10 @@
     .canvas-header-left p {
       font-size: 13.5px;
       color: var(--text-muted);
-      max-width: 740px;
+      max-width: 760px;
     }
 
-    .kpi-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .kpi-strip { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .kpi-pill {
       padding: 8px 13px;
@@ -225,16 +182,10 @@
       font-size: 16px;
       font-weight: 800;
       display: block;
+      color: var(--case-accent);
     }
 
-    .canvas-header.grcc .kpi-pill .val { color: var(--grcc-accent); }
-    .canvas-header.nexus .kpi-pill .val { color: var(--nexus-accent); }
-
-    .kpi-pill .lbl {
-      font-size: 11px;
-      color: var(--text-soft);
-      font-weight: 600;
-    }
+    .kpi-pill .lbl { font-size: 11px; color: var(--text-soft); font-weight: 600; }
 
     /* Authentic 9-Block Ash Maurya Lean Canvas Grid */
     .lean-canvas-grid {
@@ -247,7 +198,6 @@
       background: var(--border-strong);
       gap: 1.5px;
       box-shadow: var(--shadow);
-      margin-bottom: 28px;
     }
 
     .lc-block {
@@ -283,13 +233,10 @@
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 999px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
+      background: var(--case-soft-bg);
+      border: 1px solid var(--case-soft-border);
+      color: var(--case-accent);
     }
-
-    .grcc-grid .lc-num { background: var(--grcc-soft); border-color: var(--grcc-border); color: var(--grcc-accent); }
-    .nexus-grid .lc-num { background: var(--nexus-soft); border-color: var(--nexus-border); color: var(--nexus-accent); }
 
     .lc-list {
       list-style: none;
@@ -300,22 +247,14 @@
       color: var(--text-muted);
     }
 
-    .lc-list li {
-      position: relative;
-      padding-left: 14px;
-    }
-
+    .lc-list li { position: relative; padding-left: 14px; }
     .lc-list li::before {
       content: "•";
       position: absolute;
       left: 0;
       font-weight: 800;
-      color: var(--text-soft);
+      color: var(--case-accent);
     }
-
-    .grcc-grid .lc-list li::before { color: var(--grcc-accent); }
-    .nexus-grid .lc-list li::before { color: var(--nexus-accent); }
-
     .lc-list strong { color: var(--text); font-weight: 650; }
 
     .lc-uvp-quote {
@@ -325,10 +264,9 @@
       padding: 10px 12px;
       border-radius: 8px;
       line-height: 1.4;
+      background: var(--case-soft-bg);
+      border-left: 3px solid var(--case-accent);
     }
-
-    .grcc-grid .lc-uvp-quote { background: var(--grcc-soft); border-left: 3px solid var(--grcc-accent); }
-    .nexus-grid .lc-uvp-quote { background: var(--nexus-soft); border-left: 3px solid var(--nexus-accent); }
 
     .lc-subbox {
       background: var(--surface-subtle);
@@ -348,7 +286,6 @@
       margin-bottom: 4px;
     }
 
-    /* Grid Placement (Exact Lean Canvas Topology) */
     .block-problem     { grid-column: 1 / 3; grid-row: 1 / 3; }
     .block-solution    { grid-column: 3 / 5; grid-row: 1 / 2; }
     .block-metrics     { grid-column: 3 / 5; grid-row: 2 / 3; }
@@ -359,7 +296,7 @@
     .block-cost        { grid-column: 1 / 6; grid-row: 3 / 4; }
     .block-revenue     { grid-column: 6 / 11; grid-row: 3 / 4; }
 
-    /* Unified View & Comparison */
+    /* Unified View */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -368,18 +305,8 @@
       box-shadow: var(--shadow);
       margin-bottom: 20px;
     }
-
-    .card h3 {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .card .subtitle {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
+    .card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .card .subtitle { font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px; }
 
     .flywheel {
       display: grid;
@@ -387,41 +314,23 @@
       gap: 14px;
       align-items: center;
     }
-
     .fw-node {
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       border-radius: 10px;
       padding: 16px;
     }
-
-    .fw-node.nexus-node { border-top: 4px solid var(--nexus-accent); }
-    .fw-node.grcc-node  { border-top: 4px solid var(--grcc-accent); }
-    .fw-node.gov-node   { border-top: 4px solid var(--gold-accent); }
-
     .fw-node h4 { font-size: 14px; font-weight: 800; margin-bottom: 6px; }
     .fw-node p  { font-size: 12.5px; color: var(--text-muted); }
+    .fw-arrow { font-size: 22px; font-weight: 800; color: var(--text-soft); text-align: center; }
 
-    .fw-arrow {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text-soft);
-      text-align: center;
-    }
-
-    .comp-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
+    .comp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .comp-table th, .comp-table td {
       border: 1px solid var(--border);
       padding: 11px 14px;
       text-align: left;
       vertical-align: top;
     }
-
     .comp-table th {
       background: var(--surface-subtle);
       font-weight: 700;
@@ -430,74 +339,27 @@
       letter-spacing: 0.04em;
     }
 
-    .comp-table td:first-child { font-weight: 700; color: var(--text); width: 20%; }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .badge-grcc { background: var(--grcc-soft); color: var(--grcc-accent); }
-    .badge-nexus { background: var(--nexus-soft); color: var(--nexus-accent); }
-    .badge-gold { background: var(--gold-soft); color: var(--gold-accent); }
-
-    .scenario-steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .step-card {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .step-card .step-num {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--nexus-accent);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .step-card h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
-    .step-card p  { font-size: 12.2px; color: var(--text-muted); }
-
-    /* Responsive */
     @media (max-width: 1100px) {
-      .lean-canvas-grid {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: auto;
-      }
+      .lean-canvas-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
       .block-problem, .block-solution, .block-metrics, .block-uvp,
       .block-unfair, .block-channels, .block-customers, .block-cost, .block-revenue {
-        grid-column: auto;
-        grid-row: auto;
+        grid-column: auto; grid-row: auto;
       }
       .block-uvp, .block-cost, .block-revenue { grid-column: 1 / -1; }
       .flywheel { grid-template-columns: 1fr; }
       .fw-arrow { transform: rotate(90deg); }
-      .scenario-steps { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 680px) {
       .lean-canvas-grid { grid-template-columns: 1fr; }
-      .scenario-steps { grid-template-columns: 1fr; }
     }
 
-    /* Print / PDF Styles */
     @media print {
       @page { size: landscape; margin: 10mm; }
       body { background: #fff !important; color: #0f172a !important; padding: 0; }
       .topbar { display: none !important; }
       .container { max-width: 100%; margin: 0; padding: 0; }
-      .view-section { display: block !important; page-break-after: always; }
-      #view-unified { page-break-after: auto; }
+      .case-section.canvas-item { display: block !important; page-break-after: always; }
       .canvas-header, .lean-canvas-grid, .card { box-shadow: none !important; }
       .lean-canvas-grid {
         grid-template-columns: repeat(10, 1fr) !important;
@@ -521,17 +383,12 @@
     <div class="brand">
       <div class="brand-badge">E4</div>
       <div class="brand-title">
-        <h1>Enterprise Operational Resilience — Lean Canvas Studio</h1>
-        <p>Problem Statement 1 (GRCC) &amp; Problem Statement 2 (NEXUS Dependency Intelligence)</p>
+        <h1>E4 Lean Canvas Hub</h1>
+        <p id="caseCountSubtitle">Loading E4 cases…</p>
       </div>
     </div>
 
-    <nav class="nav-tabs" aria-label="Canvas Views">
-      <button class="tab-btn active" data-target="grcc">1. GRCC Canvas</button>
-      <button class="tab-btn" data-target="nexus">2. NEXUS Canvas</button>
-      <button class="tab-btn" data-target="both">Both Canvases</button>
-      <button class="tab-btn" data-target="unified">Unified Strategy &amp; Comparison</button>
-    </nav>
+    <nav class="nav-tabs" id="navTabs" aria-label="E4 Case Switcher"></nav>
 
     <div class="actions">
       <button class="btn" id="themeToggle" type="button">🌙 Dark Mode</button>
@@ -539,411 +396,218 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="appRoot"></main>
 
-    <!-- ==================== CANVAS 1: GRCC ==================== -->
-    <section id="view-grcc" class="view-section active">
-      <div class="canvas-header grcc">
-        <div class="canvas-header-left">
-          <div class="eyebrow">Problem Statement #1 • Reactive &amp; Governance Plane</div>
-          <h2>Global Reliability Command Center (GRCC)</h2>
-          <p>Unified AI-powered reliability and incident-intelligence platform consolidating alerts, incidents, on-call schedules, runbooks, service dependencies, postmortems, SLOs, and reliability debt.</p>
-        </div>
-        <div class="kpi-strip">
-          <div class="kpi-pill"><span class="val">80–90%</span><span class="lbl">Alert Noise Suppression</span></div>
-          <div class="kpi-pill"><span class="val">40–60%</span><span class="lbl">MTTR Reduction</span></div>
-          <div class="kpi-pill"><span class="val">&lt; 15 min</span><span class="lbl">Auto-PIR First Draft</span></div>
-        </div>
-      </div>
-
-      <div class="lean-canvas-grid grcc-grid">
-        <!-- 1. Problem -->
-        <div class="lc-block block-problem">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Problem</span><span class="lc-num">1</span></div>
-            <ul class="lc-list">
-              <li><strong>Alert Storms &amp; Tool Sprawl:</strong> Siloed monitors (Dynatrace, Splunk, Datadog, Prometheus, mainframe) fire thousands of symptom alerts per outage.</li>
-              <li><strong>Slow War-Room Triage:</strong> Engineers spend 60–75% of P1 duration correlating alerts, hunting tribal knowledge, and paging the wrong teams.</li>
-              <li><strong>Manual Postmortems &amp; Repeat Outages:</strong> Timelines/PIRs are built manually days later; error budgets and recurring failure patterns go untracked.</li>
-            </ul>
-          </div>
-          <div class="lc-subbox">
-            <div class="lc-subbox-title">Existing Alternatives</div>
-            Disconnected point tools: ServiceNow ITSM + PagerDuty/xMatters + Splunk/Datadog + Confluence runbooks + manual Excel/Jira SLO tracking + Teams/Zoom war rooms.
-          </div>
-        </div>
-
-        <!-- 4. Solution -->
-        <div class="lc-block block-solution">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Solution</span><span class="lc-num">4</span></div>
-            <ul class="lc-list">
-              <li><strong>Unified Ingestion &amp; AI Correlation:</strong> Normalizes OTel/webhook alerts and clusters symptoms into one incident via temporal + topological correlation.</li>
-              <li><strong>Agentic Incident Copilot:</strong> Surfaces affected services, recent deploys, runbooks, and ranked next actions (human-in-the-loop).</li>
-              <li><strong>Auto-Timeline &amp; PIR Engine:</strong> Captures bridge/chat actions in real time to draft structured postmortems &amp; DORA Art. 19 reports.</li>
-              <li><strong>Reliability Hub:</strong> Live SLOs, error budgets, MTTR, and reliability-debt Jira tracking.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 8. Key Metrics -->
-        <div class="lc-block block-metrics">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Key Metrics</span><span class="lc-num">8</span></div>
-            <ul class="lc-list">
-              <li><strong>Alert Suppression:</strong> 80–90% raw alert compression.</li>
-              <li><strong>MTTR &amp; MTTI:</strong> 40–60% faster resolution on P1/P2.</li>
-              <li><strong>PIR Turnaround:</strong> Days/weeks → &lt; 15 min draft.</li>
-              <li><strong>Repeat Outages:</strong> 30%+ drop via debt closure.</li>
-              <li><strong>Adoption:</strong> % Tier-0/1 services with live SLOs.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 3. UVP -->
-        <div class="lc-block block-uvp">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Unique Value Proposition</span><span class="lc-num">3</span></div>
-            <div class="lc-uvp-quote">
-              “From Alert Chaos to Guided Resolution in Minutes.”
-            </div>
-            <ul class="lc-list">
-              <li>One AI-driven command plane that cuts alert noise by 80–90%, pinpoints probable root cause with grounded next actions, auto-drafts audit-ready timelines/PIRs, and turns every outage into tracked reliability debt.</li>
-            </ul>
-          </div>
-          <div class="lc-subbox">
-            <div class="lc-subbox-title">High-Level Concept</div>
-            <em>“Air Traffic Control for Enterprise Reliability”</em> — PagerDuty + BigPanda + Backstage + Agentic SRE Copilot in one governed banking platform.
-          </div>
-        </div>
-
-        <!-- 9. Unfair Advantage -->
-        <div class="lc-block block-unfair">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Unfair Advantage</span><span class="lc-num">9</span></div>
-            <ul class="lc-list">
-              <li><strong>Closed-Loop Enterprise Context:</strong> Owns proprietary incident history, internal runbooks, CI/CD events, and bank-specific topology.</li>
-              <li><strong>Compounding Memory:</strong> Every resolved outage improves GraphRAG correlation on internal failure modes—unreplicable by generic SaaS tools.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 5. Channels -->
-        <div class="lc-block block-channels">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Channels</span><span class="lc-num">5</span></div>
-            <ul class="lc-list">
-              <li><strong>Backstage / IDP:</strong> Embedded service reliability scorecards.</li>
-              <li><strong>ChatOps (Teams / Slack):</strong> Bi-directional war-room triage bot.</li>
-              <li><strong>ServiceNow ITSM:</strong> Auto P1/P2 sync &amp; MIM console.</li>
-              <li><strong>Executive Dashboards:</strong> CTO/CIO &amp; DORA governance reviews.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 2. Customer Segments -->
-        <div class="lc-block block-customers">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Customer Segments</span><span class="lc-num">2</span></div>
-            <ul class="lc-list">
-              <li><strong>Primary:</strong> SREs, L2–L3 Production Support, Major Incident Managers (MIMs), Platform Engineering.</li>
-              <li><strong>Secondary:</strong> VP/Director Engineering Leads, CIO/CTO Operational Resilience Offices, Risk &amp; Regulatory Audit (DORA/OCC).</li>
-            </ul>
-          </div>
-          <div class="lc-subbox">
-            <div class="lc-subbox-title">Early Adopters</div>
-            High-velocity Tier-0/Tier-1 digital banking &amp; payments squads (Real-Time Payments, Core APIs, Mobile Banking) with the highest P1/P2 alert volume.
-          </div>
-        </div>
-
-        <!-- 7. Cost Structure -->
-        <div class="lc-block block-cost">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Cost Structure</span><span class="lc-num">7</span></div>
-            <ul class="lc-list">
-              <li><strong>Engineering Squads:</strong> 1–2 platform/SRE teams (6–10 FTEs) for connectors, correlation engine, UI, and ChatOps.</li>
-              <li><strong>Infrastructure &amp; AI:</strong> Kafka event bus, observability/vector stores, private VPC LLM inference.</li>
-              <li><strong>Governance &amp; Compliance:</strong> Model Risk Management (SR 11-7) validation, RBAC, PII/PCI log scrubbing, OTel onboarding.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 6. Revenue Streams / Value -->
-        <div class="lc-block block-revenue">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Enterprise Value Realization (ROI)</span><span class="lc-num">6</span></div>
-            <ul class="lc-list">
-              <li><strong>Downtime Avoidance:</strong> Tier-1 banking outages cost <strong>$100K–$300K+/hr</strong>; 40–60% MTTR reduction saves millions annually.</li>
-              <li><strong>Toil Recovery:</strong> Automating L1/L2 triage &amp; PIR drafting reclaims 20–30% SRE capacity (dropping ticket cost from ~$75–$85).</li>
-              <li><strong>Tool Consolidation &amp; Compliance:</strong> Retires overlapping alerting licenses; automates EU DORA Art. 19 incident reporting timelines.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CANVAS 2: NEXUS ==================== -->
-    <section id="view-nexus" class="view-section">
-      <div class="canvas-header nexus">
-        <div class="canvas-header-left">
-          <div class="eyebrow">Problem Statement #2 • Preventive &amp; Knowledge Graph Plane</div>
-          <h2>NEXUS — Enterprise Technology Dependency Intelligence</h2>
-          <p>Continuously updated enterprise technology knowledge graph that predicts exact blast radius—affected apps, APIs, stored procedures, batch jobs, business journeys, owners, and regression tests—before any change is made.</p>
-        </div>
-        <div class="kpi-strip">
-          <div class="kpi-pill"><span class="val">60%</span><span class="lbl">Less Impact Analysis Effort</span></div>
-          <div class="kpi-pill"><span class="val">30–50%</span><span class="lbl">Fewer Change Incidents</span></div>
-          <div class="kpi-pill"><span class="val">DORA Art. 8/9</span><span class="lbl">Live Audit Lineage</span></div>
-        </div>
-      </div>
-
-      <div class="lean-canvas-grid nexus-grid">
-        <!-- 1. Problem -->
-        <div class="lc-block block-problem">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Problem</span><span class="lc-num">1</span></div>
-            <ul class="lc-list">
-              <li><strong>Change-Induced Outages:</strong> 60–80% of major unplanned IT outages stem from changes whose downstream impact was invisible.</li>
-              <li><strong>Broken, Stale CMDBs:</strong> 70–80% of enterprise CMDBs suffer manual drift across hybrid estates (Oracle DBs, PL/SQL, Autosys batch, microservices, vendors).</li>
-              <li><strong>Weeks of Manual Impact Analysis:</strong> Upgrades (e.g., Oracle DB) trigger slow spreadsheet/code-grep hunts that still miss shadow consumers.</li>
-            </ul>
-          </div>
-          <div class="lc-subbox">
-            <div class="lc-subbox-title">Existing Alternatives</div>
-            Static ServiceNow CMDBs, outdated Visio/Lucidchart diagrams, manual CAB impact questionnaires, veteran tribal knowledge, and ad-hoc code grep.
-          </div>
-        </div>
-
-        <!-- 4. Solution -->
-        <div class="lc-block block-solution">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Solution</span><span class="lc-num">4</span></div>
-            <ul class="lc-list">
-              <li><strong>Multi-Signal Auto-Discovery:</strong> Ingests static (Git, PL/SQL AST, IaC, Autosys/Control-M) + runtime (OTel traces, API GW, Oracle AWR/logs, Kafka, eBPF) + CMDB/vendor maps.</li>
-              <li><strong>Living Knowledge Graph:</strong> Property graph (Neo4j/Neptune) with edge confidence scores (Observed vs. Declared vs. Inferred).</li>
-              <li><strong>Pre-Change Blast-Radius Simulator:</strong> Outputs impacted apps, APIs, stored procs, batch jobs, business journeys, owners &amp; regression tests.</li>
-              <li><strong>CI/CD &amp; CAB Gate:</strong> Auto-scores change risk and notifies downstream owners.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 8. Key Metrics -->
-        <div class="lc-block block-metrics">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Key Metrics</span><span class="lc-num">8</span></div>
-            <ul class="lc-list">
-              <li><strong>Impact Effort:</strong> 60% drop in person-hours/change.</li>
-              <li><strong>Change Incidents:</strong> 30–50% fewer change P1/P2s.</li>
-              <li><strong>Graph Freshness:</strong> &gt;90% confidence, &lt;24h staleness on Tier-0/1 assets.</li>
-              <li><strong>Precision / Recall:</strong> % actual impacts caught pre-change.</li>
-              <li><strong>CAB Cycle Time:</strong> Faster safe approvals.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 3. UVP -->
-        <div class="lc-block block-uvp">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Unique Value Proposition</span><span class="lc-num">3</span></div>
-            <div class="lc-uvp-quote">
-              “Know the Exact Blast Radius Before You Touch Production.”
-            </div>
-            <ul class="lc-list">
-              <li>A living, continuously reconciled Enterprise Technology Knowledge Graph that turns weeks of manual impact guesswork into seconds of deterministic + AI-assisted blast-radius, owner, and regression-test intelligence.</li>
-            </ul>
-          </div>
-          <div class="lc-subbox">
-            <div class="lc-subbox-title">High-Level Concept</div>
-            <em>“Google Maps + Crash Simulator for Enterprise Tech”</em> — a living digital twin spanning legacy Oracle/batch to cloud microservices &amp; business journeys.
-          </div>
-        </div>
-
-        <!-- 9. Unfair Advantage -->
-        <div class="lc-block block-unfair">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Unfair Advantage</span><span class="lc-num">9</span></div>
-            <ul class="lc-list">
-              <li><strong>Deep Hybrid-Estate Lineage:</strong> Commercial APMs see cloud microservices but miss Oracle stored procs, mainframe/Autosys batch, and business journeys.</li>
-              <li><strong>Self-Healing Network Effect:</strong> Embedded as a mandatory CAB/PR gate, teams fix stale ownership data to unblock releases.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 5. Channels -->
-        <div class="lc-block block-channels">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Channels</span><span class="lc-num">5</span></div>
-            <ul class="lc-list">
-              <li><strong>ServiceNow Change Plugin:</strong> Live Blast-Radius &amp; Risk tab inside every CR/CAB.</li>
-              <li><strong>Git / CI-CD PR Checks:</strong> Automated impact comments on schema/API PRs.</li>
-              <li><strong>Graph Explorer &amp; GraphRAG Q&amp;A:</strong> Natural-language what-if queries.</li>
-              <li><strong>DORA / Audit Export APIs:</strong> One-click ICT &amp; vendor lineage reports.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 2. Customer Segments -->
-        <div class="lc-block block-customers">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Customer Segments</span><span class="lc-num">2</span></div>
-            <ul class="lc-list">
-              <li><strong>Primary:</strong> Change Advisory Boards (CAB), Release Managers, Enterprise Architects, DBAs &amp; Infra Engineering (Oracle/Cloud/Middleware), QA Leads.</li>
-              <li><strong>Secondary:</strong> App &amp; Business Process Owners, Third-Party Risk Management (TPRM), Regulatory Compliance (DORA Art. 8/9, OCC/Fed).</li>
-            </ul>
-          </div>
-          <div class="lc-subbox">
-            <div class="lc-subbox-title">Early Adopters</div>
-            Infrastructure &amp; Core Banking modernization teams running high-risk upgrades (Oracle/DB2 migrations, EOL OS/middleware patching, cloud &amp; payment-rail upgrades).
-          </div>
-        </div>
-
-        <!-- 7. Cost Structure -->
-        <div class="lc-block block-cost">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Cost Structure</span><span class="lc-num">7</span></div>
-            <ul class="lc-list">
-              <li><strong>Graph &amp; Ingestion Engineering:</strong> Graph architects, SQL/Batch/Cloud/OTel connector engineers, ML/GraphRAG specialists.</li>
-              <li><strong>Graph Platform Infra:</strong> Enterprise graph DB (Neo4j / AWS Neptune / TigerGraph), Kafka/Flink streaming, static code-scan workers.</li>
-              <li><strong>Entity Resolution &amp; Security:</strong> Canonical Asset ID reconciliation + Zero-Trust RBAC to protect sensitive enterprise topology.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 6. Revenue Streams / Value -->
-        <div class="lc-block block-revenue">
-          <div class="lc-block-top">
-            <div class="lc-title-row"><span class="lc-title">Enterprise Value Realization (ROI)</span><span class="lc-num">6</span></div>
-            <ul class="lc-list">
-              <li><strong>60% Impact Analysis Effort Savings:</strong> Reclaims thousands of DBA, architect &amp; developer hours per quarter across upgrades/patching.</li>
-              <li><strong>30–50% Fewer Change Outages:</strong> Eliminates blind CAB approvals—single prevented Tier-1 outage pays back Year-1 build cost.</li>
-              <li><strong>Targeted QA &amp; DORA Compliance:</strong> Cuts blind full-regression testing; replaces manual compliance spreadsheets with defensible live lineage.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== UNIFIED STRATEGY & COMPARISON ==================== -->
-    <section id="view-unified" class="view-section">
-      <div class="card">
-        <h3>The Strategic Flywheel: Why NEXUS + GRCC Multiply Each Other</h3>
-        <p class="subtitle">AIOps without an accurate dependency graph is noisy pattern matching; a dependency graph without incident &amp; CAB workflows decays in 6 months. Together they form one closed-loop Operational Resilience Engine.</p>
-        <div class="flywheel">
-          <div class="fw-node nexus-node">
-            <span class="badge badge-nexus">PRE-CHANGE (PREVENTIVE)</span>
-            <h4 style="margin-top:8px;">NEXUS Knowledge Graph</h4>
-            <p>Continuously maps static + runtime + batch + vendor lineage. Calculates exact blast radius, owners, and regression tests before CAB approval.</p>
-          </div>
-          <div class="fw-arrow">→</div>
-          <div class="fw-node grcc-node">
-            <span class="badge badge-grcc">RUNTIME (REACTIVE)</span>
-            <h4 style="margin-top:8px;">GRCC Command Center</h4>
-            <p>Uses NEXUS topology to suppress 80–90% of alert storms, pinpoint root cause in minutes, guide remediation, and auto-draft timelines &amp; PIRs.</p>
-          </div>
-          <div class="fw-arrow">→</div>
-          <div class="fw-node gov-node">
-            <span class="badge badge-gold">CLOSED-LOOP LEARNING</span>
-            <h4 style="margin-top:8px;">Self-Healing Resilience</h4>
-            <p>Observed incident failure edges &amp; postmortems feed back into NEXUS confidence scores, error budgets, reliability debt, and DORA/OCC audit reports.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Oracle DB Upgrade Walkthrough (NEXUS in Action)</h3>
-        <p class="subtitle">How NEXUS transforms a 3-week manual impact analysis into an automated, auditable blast-radius &amp; test plan.</p>
-        <div class="scenario-steps">
-          <div class="step-card">
-            <div class="step-num">Step 1 • Static &amp; Catalog Scan</div>
-            <h4>Schema &amp; Code Lineage</h4>
-            <p>Parses <code>DBA_DEPENDENCIES</code>, PL/SQL packages, triggers, DB links, and Git JDBC/ORM configs to map Schema → Stored Procs → APIs.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">Step 2 • Batch &amp; ETL Tracing</div>
-            <h4>Hidden Batch Consumers</h4>
-            <p>Ingests Autosys/Control-M schedules and ETL pipelines to catch nightly settlements and regulatory reporting feeds hitting the Oracle cluster.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">Step 3 • Runtime Verification</div>
-            <h4>Shadow Traffic &amp; Weights</h4>
-            <p>Cross-checks Oracle AWR/audit logs, OpenTelemetry traces, and API Gateway metrics (30–90 days) to catch undocumented consumers &amp; peak TPS.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">Step 4 • Actionable Output</div>
-            <h4>Journeys, Owners &amp; QA</h4>
-            <p>Outputs affected Business Journeys (e.g., Wire Settlement), responsible squads (Backstage/CMDB), and targeted regression test suites.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Head-to-Head Comparison &amp; E4 Pitch Recommendation</h3>
-        <p class="subtitle">Executive decision matrix for positioning either problem statement standalone or as a phased unified platform.</p>
-        <table class="comp-table">
-          <thead>
-            <tr>
-              <th>Dimension</th>
-              <th>PS #1: Global Reliability Command Center (GRCC)</th>
-              <th>PS #2: NEXUS Dependency Intelligence</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Core Focus</td>
-              <td><span class="badge badge-grcc">Reactive + Governance</span> Detect, correlate, resolve, auto-PIR, track reliability debt.</td>
-              <td><span class="badge badge-nexus">Proactive + Preventive</span> Predict exact blast radius before any change touches prod.</td>
-            </tr>
-            <tr>
-              <td>Time to First Win</td>
-              <td><strong>Fast (60–90 days)</strong> — immediate visibility on next P1/P2 war room.</td>
-              <td><strong>Medium (90–120 days)</strong> — requires multi-signal graph ingestion for first domain.</td>
-            </tr>
-            <tr>
-              <td>Strategic Moat</td>
-              <td>Medium — crowded AIOps market; differentiated by internal runbooks &amp; topology.</td>
-              <td><strong>Very High</strong> — hardest unsolved enterprise banking problem (legacy + cloud + batch).</td>
-            </tr>
-            <tr>
-              <td>Regulatory Alignment</td>
-              <td>EU DORA Article 19 (rapid incident timelines &amp; reporting), operational resilience metrics.</td>
-              <td>EU DORA Articles 8 &amp; 9 (live ICT asset/dependency map &amp; change control), OCC/Fed lineage.</td>
-            </tr>
-            <tr>
-              <td>E4 Pitch Verdict</td>
-              <td colspan="2">
-                <strong>Recommended Strategy:</strong> If pitching <em>one</em> standalone bet, lead with <strong>NEXUS</strong> (strongest moat + regulatory urgency + attacks the 60–80% change-outage root cause). If pitching a <em>unified vision</em>, position <strong>NEXUS as the Knowledge Graph Core powering GRCC</strong> in a 90-day scoped pilot (1 critical Oracle/Payments domain).
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-  </main>
-
+  <script src="cases.js"></script>
   <script>
-    const tabs = document.querySelectorAll('.tab-btn');
-    const secGrcc = document.getElementById('view-grcc');
-    const secNexus = document.getElementById('view-nexus');
-    const secUnified = document.getElementById('view-unified');
+    const cases = window.E4_CASES || [];
+    const navTabs = document.getElementById('navTabs');
+    const appRoot = document.getElementById('appRoot');
+    const subtitle = document.getElementById('caseCountSubtitle');
 
-    function setView(target) {
-      tabs.forEach(t => t.classList.toggle('active', t.dataset.target === target));
-      secGrcc.classList.toggle('active', target === 'grcc' || target === 'both');
-      secNexus.classList.toggle('active', target === 'nexus' || target === 'both');
-      secUnified.classList.toggle('active', target === 'unified');
+    subtitle.textContent = `${cases.length} E4 Problem Statement${cases.length === 1 ? '' : 's'} — Append new cases in cases.js`;
+
+    function renderList(items) {
+      return `<ul class="lc-list">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
     }
 
-    tabs.forEach(btn => {
-      btn.addEventListener('click', () => setView(btn.dataset.target));
-    });
+    function applyCaseVars(el, c, isDark) {
+      el.style.setProperty('--case-accent', isDark ? (c.darkAccent || c.themeColor) : c.themeColor);
+      el.style.setProperty('--case-soft-bg', isDark ? (c.darkSoftBg || c.softBg) : c.softBg);
+      el.style.setProperty('--case-soft-border', isDark ? (c.darkSoftBorder || c.softBorder) : c.softBorder);
+    }
 
+    function buildCaseSection(c) {
+      const sec = document.createElement('section');
+      sec.className = 'case-section canvas-item active';
+      sec.id = `view-${c.id}`;
+      sec.dataset.caseId = c.id;
+      applyCaseVars(sec, c, document.documentElement.getAttribute('data-theme') === 'dark');
+
+      const kpisHtml = (c.kpis || []).map(k =>
+        `<div class="kpi-pill"><span class="val">${k.value}</span><span class="lbl">${k.label}</span></div>`
+      ).join('');
+
+      sec.innerHTML = `
+        <div class="canvas-header">
+          <div class="canvas-header-left">
+            <div class="eyebrow">${c.code} • ${c.category}</div>
+            <h2>${c.title}</h2>
+            <p>${c.summary}</p>
+          </div>
+          <div class="kpi-strip">${kpisHtml}</div>
+        </div>
+        <div class="lean-canvas-grid">
+          <div class="lc-block block-problem">
+            <div class="lc-block-top">
+              <div class="lc-title-row"><span class="lc-title">Problem</span><span class="lc-num">1</span></div>
+              ${renderList(c.canvas.problem)}
+            </div>
+            <div class="lc-subbox">
+              <div class="lc-subbox-title">Existing Alternatives</div>
+              ${c.canvas.existingAlternatives}
+            </div>
+          </div>
+
+          <div class="lc-block block-solution">
+            <div class="lc-block-top">
+              <div class="lc-title-row"><span class="lc-title">Solution</span><span class="lc-num">4</span></div>
+              ${renderList(c.canvas.solution)}
+            </div>
+          </div>
+
+          <div class="lc-block block-metrics">
+            <div class="lc-block-top">
+              <div class="lc-title-row"><span class="lc-title">Key Metrics</span><span class="lc-num">8</span></div>
+              ${renderList(c.canvas.keyMetrics)}
+            </div>
+          </div>
+
+          <div class="lc-block block-uvp">
+            <div class="lc-block-top">
+              <div class="lc-title-row"><span class="lc-title">Unique Value Proposition</span><span class="lc-num">3</span></div>
+              <div class="lc-uvp-quote">${c.canvas.uvpQuote}</div>
+              ${renderList(c.canvas.uvpPoints)}
+            </div>
+            <div class="lc-subbox">
+              <div class="lc-subbox-title">High-Level Concept</div>
+              ${c.canvas.highLevelConcept}
+            </div>
+          </div>
+
+          <div class="lc-block block-unfair">
+            <div class="lc-block-top">
+              <div class="lc-title-row"><span class="lc-title">Unfair Advantage</span><span class="lc-num">9</span></div>
+              ${renderList(c.canvas.unfairAdvantage)}
+            </div>
+          </div>
+
+          <div class="lc-block block-channels">
+            <div class="lc-block-top">
+              <div class="lc-title-row"><span class="lc-title">Channels</span><span class="lc-num">5</span></div>
+              ${renderList(c.canvas.channels)}
+            </div>
+          </div>
+
+          <div class="lc-block block-customers">
+            <div class="lc-block-top">
+              <div class="lc-title-row"><span class="lc-title">Customer Segments</span><span class="lc-num">2</span></div>
+              ${renderList(c.canvas.customerSegments)}
+            </div>
+            <div class="lc-subbox">
+              <div class="lc-subbox-title">Early Adopters</div>
+              ${c.canvas.earlyAdopters}
+            </div>
+          </div>
+
+          <div class="lc-block block-cost">
+            <div class="lc-block-top">
+              <div class="lc-title-row"><span class="lc-title">Cost Structure</span><span class="lc-num">7</span></div>
+              ${renderList(c.canvas.costStructure)}
+            </div>
+          </div>
+
+          <div class="lc-block block-revenue">
+            <div class="lc-block-top">
+              <div class="lc-title-row"><span class="lc-title">Enterprise Value Realization (ROI)</span><span class="lc-num">6</span></div>
+              ${renderList(c.canvas.revenueStreams)}
+            </div>
+          </div>
+        </div>
+      `;
+      return sec;
+    }
+
+    function buildPortfolioSummarySection() {
+      const sec = document.createElement('section');
+      sec.className = 'case-section';
+      sec.id = 'view-summary';
+      const rows = cases.map(c => `
+        <tr>
+          <td><strong>${c.code}</strong></td>
+          <td><strong>${c.title}</strong><br><span style="color:var(--text-soft);font-size:12px;">${c.category}</span></td>
+          <td>${c.canvas.uvpQuote}</td>
+          <td>${(c.kpis || []).map(k => `<strong>${k.value}</strong> ${k.label}`).join('<br>')}</td>
+        </tr>
+      `).join('');
+
+      sec.innerHTML = `
+        <div class="card">
+          <h3>E4 Portfolio Summary (${cases.length} Cases)</h3>
+          <p class="subtitle">Side-by-side overview of all E4 Lean Canvases currently tracked in this repository.</p>
+          <table class="comp-table">
+            <thead>
+              <tr><th>Code</th><th>Problem Statement</th><th>Unique Value Proposition</th><th>Target KPIs</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>How E4-01 (GRCC) &amp; E4-02 (NEXUS) Multiply Each Other</h3>
+          <p class="subtitle">NEXUS acts as the preventive pre-change knowledge graph that feeds topological truth directly into GRCC's runtime incident intelligence.</p>
+          <div class="flywheel">
+            <div class="fw-node" style="border-top:4px solid #0f766e;">
+              <h4>E4-02 • NEXUS (Pre-Change)</h4>
+              <p>Maps static + runtime + batch + vendor lineage to calculate exact blast radius, owners, and regression tests before CAB approval.</p>
+            </div>
+            <div class="fw-arrow">→</div>
+            <div class="fw-node" style="border-top:4px solid #1d4ed8;">
+              <h4>E4-01 • GRCC (Runtime)</h4>
+              <p>Uses NEXUS topology to suppress 80–90% of alert storms, accelerate MTTR by 40–60%, and auto-draft timelines &amp; postmortems.</p>
+            </div>
+            <div class="fw-arrow">→</div>
+            <div class="fw-node" style="border-top:4px solid #b45309;">
+              <h4>Closed-Loop Resilience</h4>
+              <p>Observed incident edges &amp; PIR learnings refine NEXUS confidence scores, track reliability debt, and automate DORA/OCC audit lineage.</p>
+            </div>
+          </div>
+        </div>
+      `;
+      return sec;
+    }
+
+    // Build Nav Tabs
+    function addTab(label, target, isActive = false) {
+      const btn = document.createElement('button');
+      btn.className = `tab-btn${isActive ? ' active' : ''}`;
+      btn.dataset.target = target;
+      btn.textContent = label;
+      btn.addEventListener('click', () => setView(target));
+      navTabs.appendChild(btn);
+    }
+
+    addTab(`All Cases (${cases.length})`, 'all', true);
+    cases.forEach(c => addTab(`${c.code}: ${c.shortTitle}`, c.id, false));
+    addTab('Portfolio Summary', 'summary', false);
+
+    // Render Sections
+    cases.forEach(c => appRoot.appendChild(buildCaseSection(c)));
+    appRoot.appendChild(buildPortfolioSummarySection());
+
+    function setView(target) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.target === target));
+      document.querySelectorAll('.case-section').forEach(s => {
+        if (target === 'all') {
+          s.classList.toggle('active', s.classList.contains('canvas-item'));
+        } else if (target === 'summary') {
+          s.classList.toggle('active', s.id === 'view-summary');
+        } else {
+          s.classList.toggle('active', s.id === `view-${target}`);
+        }
+      });
+    }
+
+    // Theme Toggle
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
       const html = document.documentElement;
-      const isDark = html.getAttribute('data-theme') === 'dark';
-      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      themeBtn.textContent = isDark ? '🌙 Dark Mode' : '☀️ Light Mode';
+      const isDark = html.getAttribute('data-theme') !== 'dark';
+      html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      themeBtn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      cases.forEach(c => {
+        const el = document.getElementById(`view-${c.id}`);
+        if (el) applyCaseVars(el, c, isDark);
+      });
     });
   </script>
 </body>
