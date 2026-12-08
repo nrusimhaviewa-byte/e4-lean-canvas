@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E4 Idea Scorecard &amp; Executive Evaluation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060913;
+      --bg-mesh: radial-gradient(ellipse 80% 50% at 15% -10%, rgba(59, 130, 246, 0.18), transparent 60%),
+                 radial-gradient(ellipse 70% 45% at 85% 0%, rgba(20, 184, 166, 0.16), transparent 55%),
+                 radial-gradient(ellipse 60% 40% at 50% 100%, rgba(245, 158, 11, 0.10), transparent 60%);
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-solid: #0f172a;
+      --surface-elevated: rgba(30, 41, 59, 0.55);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(148, 163, 184, 0.30);
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --glass: rgba(9, 14, 28, 0.80);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+      --blue: #60a5fa;
+      --teal: #2dd4bf;
+      --amber: #fbbf24;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-mesh: radial-gradient(ellipse 80% 50% at 15% -10%, rgba(37, 99, 235, 0.10), transparent 60%),
+                 radial-gradient(ellipse 70% 45% at 85% 0%, rgba(13, 148, 136, 0.10), transparent 55%);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-elevated: rgba(248, 250, 252, 0.92);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(15, 23, 42, 0.22);
+      --text: #0f172a;
+      --text-muted: #334155;
+      --text-soft: #64748b;
+      --glass: rgba(255, 255, 255, 0.84);
+      --shadow-card: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+      --blue: #1d4ed8;
+      --teal: #0f766e;
+      --amber: #b45309;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding-bottom: 72px;
+    }
+    h1, h2, h3, h4 { font-family: "Plus Jakarta Sans", "Inter", sans-serif; }
+    .font-mono { font-family: "JetBrains Mono", monospace; }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 60;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: var(--glass); border-bottom: 1px solid var(--border);
+      padding: 12px 28px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #3b82f6 0%, #14b8a6 100%);
+      display: grid; place-items: center; color: #fff;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 14px;
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+    }
+    .brand-copy h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-copy p { font-size: 11.5px; color: var(--text-soft); }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .icon-btn {
+      border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
+      font-size: 12.5px; font-weight: 600; padding: 7px 13px; border-radius: 9px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; transition: all 0.18s ease;
+    }
+    .icon-btn:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+    .icon-btn.primary {
+      background: linear-gradient(135deg, rgba(59,130,246,0.22), rgba(20,184,166,0.22));
+      border-color: rgba(45, 212, 191, 0.4);
+    }
+
+    .shell { max-width: 1440px; margin: 28px auto 0; padding: 0 24px; display: flex; flex-direction: column; gap: 22px; }
+
+    .hero-banner {
+      background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 24px 28px; box-shadow: var(--shadow-card);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .hero-banner h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; }
+    .hero-banner p { font-size: 13.8px; color: var(--text-muted); max-width: 780px; }
+
+    .verdict-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .score-card {
+      background: var(--surface); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 22px; box-shadow: var(--shadow-card); position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .score-card.winner { border-color: rgba(45, 212, 191, 0.45); }
+    .score-card.flywheel { border-color: rgba(251, 191, 36, 0.45); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .code-badge {
+      font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; display: inline-block; margin-bottom: 8px;
+    }
+    .big-score {
+      font-family: "Plus Jakarta Sans", sans-serif; font-size: 34px; font-weight: 800;
+      line-height: 1; text-align: right;
+    }
+    .big-score span { font-size: 13px; color: var(--text-soft); font-weight: 600; }
+    .score-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .score-card p { font-size: 12.8px; color: var(--text-muted); }
+
+    .mini-bars { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+    .bar-row { display: grid; grid-template-columns: 125px 1fr 42px; align-items: center; gap: 10px; font-size: 11.5px; }
+    .bar-track { height: 7px; border-radius: 999px; background: var(--surface-elevated); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 18px; }
+    .panel {
+      background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 24px; box-shadow: var(--shadow-card);
+    }
+    .panel h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .panel .sub { font-size: 12.8px; color: var(--text-soft); margin-bottom: 18px; }
+
+    .slider-list { display: flex; flex-direction: column; gap: 14px; }
+    .slider-item {
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px;
+    }
+    .slider-head { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 600; margin-bottom: 6px; }
+    .slider-head .w-val { font-family: "JetBrains Mono", monospace; color: var(--teal); }
+    .slider-item input[type="range"] { width: 100%; accent-color: #2dd4bf; cursor: pointer; }
+    .slider-desc { font-size: 11.5px; color: var(--text-soft); margin-top: 4px; }
+
+    .modern-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.6px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .modern-table th, .modern-table td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .modern-table tr:last-child td { border-bottom: none; }
+    .modern-table th { background: var(--surface-elevated); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-soft); }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-btn {
+      border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text-muted);
+      font-size: 11.5px; font-weight: 600; padding: 5px 11px; border-radius: 8px; cursor: pointer;
+    }
+    .preset-btn:hover, .preset-btn.active { border-color: var(--teal); color: var(--text); }
+
+    .list-clean { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 12.8px; color: var(--text-muted); }
+    .list-clean li { padding-left: 14px; position: relative; }
+    .list-clean li::before { content: "•"; position: absolute; left: 0; color: var(--teal); font-weight: 800; }
+
+    @media (max-width: 1100px) {
+      .cards-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .navbar, .preset-row { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .panel, .score-card, .hero-banner { box-shadow: none !important; background: #fff !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-logo">E4</div>
+      <div class="brand-copy">
+        <h1>E4 Idea Scorecard &amp; Executive Evaluation</h1>
+        <p>Weighted Decision Matrix for Git Repo Ideas (E4-01 GRCC &amp; E4-02 NEXUS)</p>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a class="icon-btn primary" href="index.html">← Back to Lean Canvases</a>
+      <button class="icon-btn" id="themeToggle" type="button">☀️ Light</button>
+      <button class="icon-btn" onclick="window.print()" type="button">🖨️ PDF</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-banner">
+      <div>
+        <div class="verdict-pill">🏆 EXECUTIVE VERDICT: PITCH COMBINED FLYWHEEL (PHASE 1: NEXUS → PHASE 2: GRCC)</div>
+        <h2>E4 Portfolio Summary &amp; Live Scoring</h2>
+        <p>Evaluates the two E4 enterprise ideas in your GitHub repository (<code>E4-01: GRCC</code> and <code>E4-02: NEXUS</code>) across 6 banking-grade criteria: Business Impact, DORA/OCC Regulatory Urgency, Strategic Moat, 90-Day Feasibility, Adoption Friction, and Platform Leverage.</p>
+      </div>
+    </section>
+
+    <!-- Top 3 Score Cards -->
+    <section class="cards-3" id="topCards"></section>
+
+    <!-- Interactive Weighting + Breakdown Table -->
+    <section class="grid-2">
+      <div class="panel">
+        <h3>Interactive Priority Weights</h3>
+        <p class="sub">Adjust criterion weights (auto-normalized to 100%) or pick a stakeholder lens to test sensitivity.</p>
+        <div class="preset-row">
+          <button class="preset-btn active" data-preset="balanced">⚖️ Balanced E4 Rubric</button>
+          <button class="preset-btn" data-preset="compliance">🏛️ DORA / Risk Lens</button>
+          <button class="preset-btn" data-preset="speed">⚡ 90-Day Quick Win</button>
+          <button class="preset-btn" data-preset="moat">🛡️ Long-Term IP Moat</button>
+        </div>
+        <div class="slider-list" id="slidersContainer"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Criterion-by-Criterion Score Matrix</h3>
+        <p class="sub">Raw scores (out of 10) and weighted contributions for each E4 idea.</p>
+        <table class="modern-table" id="matrixTable"></table>
+      </div>
+    </section>
+
+    <!-- Head-to-Head Summary & Pitch Recommendation -->
+    <section class="grid-2">
+      <div class="panel">
+        <h3>Why E4-02 (NEXUS) Edges Out Standalone</h3>
+        <p class="sub">Preventive intelligence vs. reactive incident tooling.</p>
+        <ul class="list-clean">
+          <li><strong>Higher Defensibility (9.3/10):</strong> Commercial APMs (Dynatrace, Datadog) cover cloud microservices well, but miss Oracle PL/SQL, Autosys/Control-M batch, and business-journey lineage.</li>
+          <li><strong>Mandatory Regulatory Tailwind (9.5/10):</strong> EU DORA Art. 8 &amp; 9 explicitly penalize static CMDBs and unverified change blast-radius assessments.</li>
+          <li><strong>Foundational Leverage (10/10):</strong> Every node/edge in NEXUS directly powers GRCC root-cause analysis, QA test selection, and Third-Party Risk Management.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Why E4-01 (GRCC) Wins on 90-Day Velocity</h3>
+        <p class="sub">Immediate pain relief for SREs, MIMs, and Production Support.</p>
+        <ul class="list-clean">
+          <li><strong>Faster Pilot Time-to-Value (8.7/10):</strong> Connects to existing Dynatrace/Splunk/ServiceNow webhooks in shadow mode within 30 days—zero rip-and-replace.</li>
+          <li><strong>Immediate Toil &amp; MTTR Savings (8.8/10):</strong> 80–90% alert compression and &lt;15 min auto-PIR drafts deliver instant relief to burnt-out on-call teams.</li>
+          <li><strong>Best Combined Strategy:</strong> Pitch <strong>NEXUS (Phase 1, Days 1–90)</strong> as the living dependency graph, feeding <strong>GRCC (Phase 2)</strong> for closed-loop incident intelligence.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="cases.js"></script>
+  <script>
+    const CRITERIA = [
+      { id: "impact",   name: "Business & Financial Impact", desc: "Outage cost avoidance ($100K–$300K+/hr) & engineering hours saved", defaultW: 25, grcc: 8.8, nexus: 9.2 },
+      { id: "reg",      name: "Regulatory Urgency (DORA/OCC)", desc: "Direct alignment with EU DORA Art. 8/9/19 & OCC operational resilience", defaultW: 20, grcc: 8.5, nexus: 9.5 },
+      { id: "moat",     name: "Strategic Moat & IP", desc: "Differentiation vs. commercial SaaS (ServiceNow, PagerDuty, Dynatrace)", defaultW: 15, grcc: 8.0, nexus: 9.3 },
+      { id: "speed",    name: "90-Day Pilot Feasibility", desc: "Speed to prove measurable ROI without rip-and-replace", defaultW: 15, grcc: 8.7, nexus: 7.3 },
+      { id: "adoption", name: "Adoption & Workflow Fit", desc: "Organic pull from SREs, CAB, and Engineering teams", defaultW: 15, grcc: 8.7, nexus: 8.0 },
+      { id: "leverage", name: "Platform Leverage", desc: "Multiplies value of other E4 initiatives & data assets", defaultW: 10, grcc: 8.0, nexus: 10.0 }
+    ];
+
+    const PRESETS = {
+      balanced:   { impact: 25, reg: 20, moat: 15, speed: 15, adoption: 15, leverage: 10 },
+      compliance: { impact: 20, reg: 35, moat: 15, speed: 10, adoption: 10, leverage: 10 },
+      speed:      { impact: 20, reg: 10, moat: 10, speed: 35, adoption: 20, leverage: 5 },
+      moat:       { impact: 20, reg: 15, moat: 30, speed: 10, adoption: 10, leverage: 15 }
+    };
+
+    const weights = Object.fromEntries(CRITERIA.map(c => [c.id, c.defaultW]));
+
+    function getNormalized() {
+      const sum = Object.values(weights).reduce((a, b) => a + b, 0) || 1;
+      return Object.fromEntries(CRITERIA.map(c => [c.id, (weights[c.id] / sum) * 100]));
+    }
+
+    function render() {
+      const norm = getNormalized();
+      let grccTotal = 0, nexusTotal = 0;
+      CRITERIA.forEach(c => {
+        grccTotal += (c.grcc / 10) * norm[c.id];
+        nexusTotal += (c.nexus / 10) * norm[c.id];
+      });
+      const flywheelTotal = Math.min(98, Math.max(grccTotal, nexusTotal) + 6.0);
+
+      const winnerIsNexus = nexusTotal >= grccTotal;
+
+      document.getElementById("topCards").innerHTML = `
+        <article class="score-card ${winnerIsNexus ? 'winner' : ''}">
+          <div>
+            <div class="card-top">
+              <div>
+                <span class="code-badge" style="background:rgba(45,212,191,0.14);color:var(--teal);border:1px solid rgba(45,212,191,0.35);">
+                  E4-02 • ${winnerIsNexus ? 'RANK #1 STANDALONE' : 'RANK #2 STANDALONE'}
+                </span>
+                <h3>NEXUS — Dependency Intelligence</h3>
+              </div>
+              <div class="big-score" style="color:var(--teal);">${nexusTotal.toFixed(1)}<span>/100</span></div>
+            </div>
+            <p>Preventive knowledge graph predicting exact blast radius (apps, Oracle PL/SQL, batch, journeys, QA) before production changes.</p>
+          </div>
+          <div class="mini-bars">
+            <div class="bar-row"><span>Regulatory Fit</span><div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--teal);"></div></div><strong>9.5</strong></div>
+            <div class="bar-row"><span>Platform Leverage</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--teal);"></div></div><strong>10.0</strong></div>
+            <div class="bar-row"><span>90-Day Speed</span><div class="bar-track"><div class="bar-fill" style="width:73%;background:var(--teal);"></div></div><strong>7.3</strong></div>
+          </div>
+        </article>
+
+        <article class="score-card ${!winnerIsNexus ? 'winner' : ''}">
+          <div>
+            <div class="card-top">
+              <div>
+                <span class="code-badge" style="background:rgba(96,165,250,0.14);color:var(--blue);border:1px solid rgba(96,165,250,0.35);">
+                  E4-01 • ${!winnerIsNexus ? 'RANK #1 STANDALONE' : 'RANK #2 STANDALONE'}
+                </span>
+                <h3>GRCC — Reliability Command Center</h3>
+              </div>
+              <div class="big-score" style="color:var(--blue);">${grccTotal.toFixed(1)}<span>/100</span></div>
+            </div>
+            <p>Runtime AI incident intelligence cutting alert storms 80–90%, accelerating MTTR 40–60%, and auto-drafting DORA-ready PIRs.</p>
+          </div>
+          <div class="mini-bars">
+            <div class="bar-row"><span>Business Impact</span><div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--blue);"></div></div><strong>8.8</strong></div>
+            <div class="bar-row"><span>90-Day Speed</span><div class="bar-track"><div class="bar-fill" style="width:87%;background:var(--blue);"></div></div><strong>8.7</strong></div>
+            <div class="bar-row"><span>Adoption Fit</span><div class="bar-track"><div class="bar-fill" style="width:87%;background:var(--blue);"></div></div><strong>8.7</strong></div>
+          </div>
+        </article>
+
+        <article class="score-card flywheel">
+          <div>
+            <div class="card-top">
+              <div>
+                <span class="code-badge" style="background:rgba(251,191,36,0.14);color:var(--amber);border:1px solid rgba(251,191,36,0.35);">
+                  RECOMMENDED E4 PITCH
+                </span>
+                <h3>Unified Resilience Flywheel</h3>
+              </div>
+              <div class="big-score" style="color:var(--amber);">${flywheelTotal.toFixed(1)}<span>/100</span></div>
+            </div>
+            <p>Phase 1 deploys NEXUS graph for high-risk Oracle/Payments changes; Phase 2 feeds that live topology into GRCC for closed-loop RCA.</p>
+          </div>
+          <div class="mini-bars">
+            <div class="bar-row"><span>End-to-End ROI</span><div class="bar-track"><div class="bar-fill" style="width:96%;background:var(--amber);"></div></div><strong>9.6</strong></div>
+            <div class="bar-row"><span>DORA Coverage</span><div class="bar-track"><div class="bar-fill" style="width:97%;background:var(--amber);"></div></div><strong>9.7</strong></div>
+            <div class="bar-row"><span>Synergy Bonus</span><div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--amber);"></div></div><strong>+6.0</strong></div>
+          </div>
+        </article>
+      `;
+
+      const rows = CRITERIA.map(c => {
+        const w = norm[c.id];
+        const gPts = (c.grcc / 10) * w;
+        const nPts = (c.nexus / 10) * w;
+        return `
+          <tr>
+            <td><strong>${c.name}</strong></td>
+            <td class="font-mono">${w.toFixed(1)}%</td>
+            <td><span class="font-mono" style="color:var(--blue);font-weight:700;">${c.grcc.toFixed(1)}</span> <span style="color:var(--text-soft);font-size:11px;">(${gPts.toFixed(1)} pts)</span></td>
+            <td><span class="font-mono" style="color:var(--teal);font-weight:700;">${c.nexus.toFixed(1)}</span> <span style="color:var(--text-soft);font-size:11px;">(${nPts.toFixed(1)} pts)</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById("matrixTable").innerHTML = `
+        <thead>
+          <tr><th>Criterion</th><th>Weight</th><th>E4-01 (GRCC)</th><th>E4-02 (NEXUS)</th></tr>
+        </thead>
+        <tbody>
+          ${rows}
+          <tr style="background:var(--surface-elevated);font-weight:800;">
+            <td>Total Weighted Score</td>
+            <td class="font-mono">100%</td>
+            <td class="font-mono" style="color:var(--blue);">${grccTotal.toFixed(1)} / 100</td>
+            <td class="font-mono" style="color:var(--teal);">${nexusTotal.toFixed(1)} / 100</td>
+          </tr>
+        </tbody>
+      `;
+
+      CRITERIA.forEach(c => {
+        const lbl = document.getElementById(`w-lbl-${c.id}`);
+        if (lbl) lbl.textContent = `${norm[c.id].toFixed(0)}%`;
+      });
+    }
+
+    function initSliders() {
+      const container = document.getElementById("slidersContainer");
+      container.innerHTML = CRITERIA.map(c => `
+        <div class="slider-item">
+          <div class="slider-head">
+            <span>${c.name}</span>
+            <span class="w-val" id="w-lbl-${c.id}">${c.defaultW}%</span>
+          </div>
+          <input type="range" min="0" max="50" value="${c.defaultW}" data-cid="${c.id}" />
+          <div class="slider-desc">${c.desc}</div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('input[type="range"]').forEach(inp => {
+        inp.addEventListener('input', e => {
+          weights[e.target.dataset.cid] = Number(e.target.value);
+          document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+          render();
+        });
+      });
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        Object.assign(weights, p);
+        document.querySelectorAll('input[type="range"]').forEach(inp => {
+          inp.value = weights[inp.dataset.cid];
+        });
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') !== 'dark';
+      html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      themeBtn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    });
+
+    initSliders();
+    render();
+  </script>
+</body>
+</html>
